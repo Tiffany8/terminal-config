@@ -38,6 +38,18 @@ else
   echo "  zsh-syntax-highlighting already installed, skipping."
 fi
 
+# eza (ls replacement with folder icons and directory colors)
+if ! command -v eza >/dev/null 2>&1; then
+  if command -v brew >/dev/null 2>&1; then
+    echo "Installing eza..."
+    brew install eza
+  else
+    echo "Note: Homebrew not found; install eza manually for icon-aware ls."
+  fi
+else
+  echo "eza already installed, skipping."
+fi
+
 # Shell configs
 echo "Copying shell configs..."
 cp "$SCRIPT_DIR/zsh/.zshrc" ~/.zshrc

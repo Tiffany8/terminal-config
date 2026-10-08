@@ -6,7 +6,12 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
 fi
 
 export PATH="$HOME/.local/bin:$PATH"
-export PATH="/opt/homebrew/bin:$PATH"
+# Homebrew (adds bin + sbin and Homebrew's man/info paths).
+# Checks both Apple Silicon and Intel locations; stays silent if brew isn't installed.
+for _brew in /opt/homebrew/bin/brew /usr/local/bin/brew; do
+  [[ -x $_brew ]] && eval "$($_brew shellenv)" && break
+done
+unset _brew
 
 # ---- Performance ----
 # Don't auto-load everything
@@ -55,7 +60,19 @@ bindkey '^R' history-incremental-search-backward
 
 
 # ---- Aliases ----
-alias ll='ls -lah'
+# ls: eza gives folder icons + distinct directory colors (needs a Nerd Font in the terminal).
+# Falls back to built-in ls with color and a trailing / on directories if eza isn't installed.
+if command -v eza >/dev/null 2>&1; then
+  alias ls='eza --icons --group-directories-first'
+  alias ll='eza -lah --icons --group-directories-first --git'
+  alias la='eza -a --icons --group-directories-first'
+  alias lt='eza --tree --level=2 --icons --git-ignore'
+else
+  export CLICOLOR=1
+  alias ls='ls -F'
+  alias ll='ls -lahF'
+  alias la='ls -aF'
+fi
 alias gs='git status'
 alias gd='git diff'
 alias ..='cd ..'
@@ -127,4 +144,8 @@ pip() {
 }
 export PATH="$HOME/.local/bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
-eval "$(pyenv init -)"
+command -v pyenv >/dev/null 2>&1 && eval "$(pyenv init -)"
+
+# dotfiles: tw PATH
+export PATH="$HOME/bin:$PATH"
+[ -n "$BASH_VERSION" ] && [ -f "$HOME/.bash_aliases" ] && . "$HOME/.bash_aliases"

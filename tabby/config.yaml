@@ -173,6 +173,7 @@ hotkeys:
   command-selector:
     - ⌘-Shift-P
 terminal:
+  font: MesloLGS Nerd Font
   searchOptions: {}
   colorScheme:
     name: Tabby Default
