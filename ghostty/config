@@ -1,0 +1,37 @@
+# Ghostty config — Tabby Default colors + your Tabby habits
+# Save as: ~/.config/ghostty/config
+
+font-family = MesloLGS Nerd Font
+font-size = 14
+
+background = 171717
+foreground = cacaca
+cursor-color = bbbbbb
+selection-background = 3d3d3d
+palette = 0=#000000
+palette = 1=#ff615a
+palette = 2=#b1e969
+palette = 3=#ebd99c
+palette = 4=#5da9f6
+palette = 5=#e86aff
+palette = 6=#82fff7
+palette = 7=#dedacf
+palette = 8=#313131
+palette = 9=#f58c80
+palette = 10=#ddf88f
+palette = 11=#eee5b2
+palette = 12=#a5c7ff
+palette = 13=#ddaaff
+palette = 14=#b7fff9
+palette = 15=#ffffff
+
+# Ctrl-Space drop-down terminal, like your Tabby toggle
+# (macOS will ask for Accessibility permission the first time)
+keybind = global:ctrl+space=toggle_quick_terminal
+
+# Match your Tabby split shortcuts (Ghostty's defaults are the reverse)
+keybind = cmd+d=new_split:down
+keybind = cmd+shift+d=new_split:right
+
+# Option+arrows jump by word, Option+Backspace deletes a word
+macos-option-as-alt = true
