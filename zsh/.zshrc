@@ -149,3 +149,20 @@ command -v pyenv >/dev/null 2>&1 && eval "$(pyenv init -)"
 # dotfiles: tw PATH
 export PATH="$HOME/bin:$PATH"
 [ -n "$BASH_VERSION" ] && [ -f "$HOME/.bash_aliases" ] && . "$HOME/.bash_aliases"
+
+# ---- Codex: self-heal the background server ----
+# When Homebrew upgrades Codex, the background-server copy in ~/.codex can go missing.
+# Reinstall it automatically; if that fails, fall back to --no-daemon so codex always starts.
+codex() {
+  local daemon=~/.codex/packages/app-server-daemon/current/bin/codex
+  if [[ ! -x $daemon ]]; then
+    echo "codex: repairing background server…" >&2
+    command codex app-server daemon start >/dev/null 2>&1
+  fi
+  if [[ -x $daemon ]]; then
+    command codex "$@"
+  else
+    echo "codex: background server unavailable, running with --no-daemon" >&2
+    command codex --no-daemon "$@"
+  fi
+}

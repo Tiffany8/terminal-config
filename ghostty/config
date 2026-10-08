@@ -1,29 +1,30 @@
-# Ghostty config — Tabby Default colors + your Tabby habits
-# Save as: ~/.config/ghostty/config
+# Ghostty config — Tabby WildCherry colors + your Tabby habits
+# Linked from: ~/.config/ghostty/config
 
 font-family = MesloLGS Nerd Font
 font-size = 14
 
-background = 171717
-foreground = cacaca
-cursor-color = bbbbbb
-selection-background = 3d3d3d
-palette = 0=#000000
-palette = 1=#ff615a
-palette = 2=#b1e969
-palette = 3=#ebd99c
-palette = 4=#5da9f6
-palette = 5=#e86aff
-palette = 6=#82fff7
-palette = 7=#dedacf
-palette = 8=#313131
-palette = 9=#f58c80
-palette = 10=#ddf88f
-palette = 11=#eee5b2
-palette = 12=#a5c7ff
-palette = 13=#ddaaff
-palette = 14=#b7fff9
-palette = 15=#ffffff
+# WildCherry (was Tabby's light-mode scheme)
+background = 1f1726
+foreground = dafaff
+cursor-color = dd00ff
+selection-background = 3d2f4a
+palette = 0=#000507
+palette = 1=#d94085
+palette = 2=#2ab250
+palette = 3=#ffd16f
+palette = 4=#883cdc
+palette = 5=#ececec
+palette = 6=#c1b8b7
+palette = 7=#fff8de
+palette = 8=#009cc9
+palette = 9=#da6bac
+palette = 10=#f4dca5
+palette = 11=#eac066
+palette = 12=#308cba
+palette = 13=#ae636b
+palette = 14=#ff919d
+palette = 15=#e4838d
 
 # Ctrl-Space drop-down terminal, like your Tabby toggle
 # (macOS will ask for Accessibility permission the first time)
